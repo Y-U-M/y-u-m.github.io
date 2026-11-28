@@ -36,20 +36,29 @@
   <main>
     <header>
       <h1>UsCalendar 개인정보처리방침</h1>
-      <p>시행일 <time datetime="2026-11-27">2026년 11월 27일</time></p>
+      <p>시행일 <time datetime="2026-11-28">2026년 11월 28일</time></p>
     </header>
     <section>
       <h2>Google 캘린더 접근 권한과 이용 목적</h2>
       <ul>
-        <li><code>calendar.calendarlist.readonly</code> — 캘린더 목록 조회</li>
-        <li><code>calendar.events</code> — 일정 조회·생성·수정·삭제</li>
+        <li><code>https://www.googleapis.com/auth/calendar.events</code> — 선택한 캘린더의 일정 조회·생성·수정·삭제</li>
+        <li><code>https://www.googleapis.com/auth/calendar.calendarlist</code> — 캘린더 목록 조회, 캘린더 기본 알림 변경</li>
+        <li><code>https://www.googleapis.com/auth/calendar.app.created</code> — 새 캘린더 만들기, 색상·기본 알림 지정</li>
+        <li><code>https://www.googleapis.com/auth/calendar.calendars</code> — 사용자가 소유한 캘린더 삭제(기본 캘린더 제외)</li>
       </ul>
-      <p>UsCalendar는 사용자가 선택한 캘린더의 일정을 위젯에 표시하고, 위젯에서 추가·수정·삭제한 일정을 Google 캘린더에 반영하기 위해 이 권한을 사용합니다.</p>
+      <p>UsCalendar는 사용자가 선택한 캘린더의 일정을 위젯에 표시하고 위젯에서 변경한 일정을 Google 캘린더에 반영하기 위해 이 권한을 사용합니다. 사용자가 위젯에서 캘린더를 만들거나 삭제하고 기본 알림을 설정할 때도 사용합니다.</p>
+      <p>일정은 기본적으로 오늘을 기준으로 1년 전부터 2년 후까지 불러옵니다. 이 범위 밖의 일정은 사용자가 화면에서 해당 기간을 볼 때 불러와 PC에 보관합니다.</p>
+      <p><strong>캘린더 삭제는 되돌릴 수 없습니다.</strong> 사용자가 위젯에서 캘린더 삭제를 확인하고 삭제하면 Google 계정에서도 해당 캘린더와 그 안의 모든 일정이 영구 삭제됩니다.</p>
     </section>
     <section>
       <h2>사용자 PC에 저장하는 정보</h2>
-      <p>캘린더 이름·ID와 색상, 일정 제목과 시간, 알림 설정, 동기화용 식별자를 사용자 PC의 <code>%LOCALAPPDATA%\UsCalendar\calendar.xml</code> 파일에 저장합니다. 이 정보는 별도로 암호화하지 않습니다. Google 캘린더의 ID와 이름에는 계정 이메일 주소가 포함될 수 있습니다.</p>
+      <p>캘린더 이름·ID와 색상, 일정 제목과 시간, 일정 반복 정보, 일정 알림 설정, 캘린더 기본 알림, 캘린더 삭제 가능 여부, 동기화용 식별자와 아직 Google에 전송하지 않은 변경 내용을 사용자 PC의 <code>%LOCALAPPDATA%\UsCalendar\calendar.xml</code> 파일에 저장합니다. 이 정보는 별도로 암호화하지 않습니다. Google 캘린더의 ID와 이름에는 계정 이메일 주소가 포함될 수 있습니다.</p>
       <p>로그인 토큰 등 인증 정보는 Windows DPAPI로 암호화하여 같은 파일에 저장합니다.</p>
+      <p>창 위치·크기, 테마, 첫 화면, 투명도 설정은 Windows 레지스트리의 <code>HKEY_CURRENT_USER\Software\UsCalendar</code>에 저장합니다.</p>
+    </section>
+    <section>
+      <h2>Windows 클립보드와 알림</h2>
+      <p>사용자가 일정을 복사하면 일정 내용이 Windows 클립보드에 담깁니다. 알림이 울릴 때는 일정 제목과 시간을 Windows 알림으로 표시합니다.</p>
     </section>
     <section>
       <h2>데이터 전송과 제3자 제공</h2>
@@ -61,12 +70,19 @@
       <ul>
         <li><strong>위젯에서 연결 해제.</strong> 위젯에서 ‘연결 해제’를 누르면 저장된 로그인 정보와 동기화한 Google 일정이 PC에서 삭제됩니다. Google에 아직 전송하지 못한 변경이 있다면 연결을 해제하기 전에 먼저 동기화해야 합니다. Google 캘린더의 원본 일정은 삭제되지 않습니다.</li>
         <li><strong>Google 접근 권한 철회.</strong> <a href="https://myaccount.google.com/permissions">Google 계정의 연결 관리 페이지</a>에서 UsCalendar의 접근 권한을 철회할 수 있습니다.</li>
-        <li><strong>모든 로컬 데이터 삭제.</strong> 위젯을 종료한 뒤 <code>%LOCALAPPDATA%\UsCalendar</code> 폴더를 삭제하면 모든 로컬 데이터가 삭제됩니다.</li>
+        <li><strong>모든 로컬 데이터 삭제.</strong> 위젯 설정에서 ‘Windows 시작 시 자동 실행’을 끈 뒤 위젯을 종료합니다. <code>%LOCALAPPDATA%\UsCalendar</code> 폴더와 Windows 레지스트리의 <code>HKEY_CURRENT_USER\Software\UsCalendar</code> 항목을 삭제합니다.</li>
       </ul>
     </section>
     <section>
       <h2>Google API 사용자 데이터 정책</h2>
       <p>UsCalendar는 Google API에서 받은 정보를 사용할 때 제한적 사용 요건을 포함한 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>를 준수합니다.</p>
+    </section>
+    <section>
+      <h2>변경 이력</h2>
+      <ul>
+        <li><time datetime="2026-11-28">2026년 11월 28일</time> — Google 캘린더 권한과 캘린더 삭제 안내, 일정 조회 범위, PC 저장 항목, Windows 클립보드·알림 사용과 로컬 데이터 삭제 방법을 갱신했습니다.</li>
+        <li><time datetime="2026-11-27">2026년 11월 27일</time> — 이전 개인정보처리방침 시행.</li>
+      </ul>
     </section>
     <section>
       <h2>문의</h2>
